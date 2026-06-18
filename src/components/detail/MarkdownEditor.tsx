@@ -15,11 +15,10 @@ export default function MarkdownEditor({ content, onChange }: MarkdownEditorProp
 
   return (
     <div className={styles.editor}>
-      <div className={styles.tabs} role="tablist" aria-label="에디터 모드">
+      <div className={styles.tabs} role="group" aria-label="에디터 모드">
         <button
           type="button"
-          role="tab"
-          aria-selected={mode === 'edit'}
+          aria-pressed={mode === 'edit'}
           className={mode === 'edit' ? `${styles.tab} ${styles.active}` : styles.tab}
           onClick={() => setMode('edit')}
         >
@@ -27,8 +26,7 @@ export default function MarkdownEditor({ content, onChange }: MarkdownEditorProp
         </button>
         <button
           type="button"
-          role="tab"
-          aria-selected={mode === 'preview'}
+          aria-pressed={mode === 'preview'}
           className={mode === 'preview' ? `${styles.tab} ${styles.active}` : styles.tab}
           onClick={() => setMode('preview')}
         >

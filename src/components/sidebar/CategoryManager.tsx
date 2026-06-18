@@ -21,13 +21,15 @@ function ColorSwatches({
     <div className={styles.swatches} role="group" aria-label="색상 선택">
       {CATEGORY_COLORS.map((color) => (
         <button
-          key={color}
+          key={color.value}
           type="button"
-          className={selected === color ? `${styles.swatch} ${styles.swatchActive}` : styles.swatch}
-          style={{ backgroundColor: color }}
-          aria-label={`색상 ${color}`}
-          aria-pressed={selected === color}
-          onClick={() => onSelect(color)}
+          className={
+            selected === color.value ? `${styles.swatch} ${styles.swatchActive}` : styles.swatch
+          }
+          style={{ backgroundColor: color.value }}
+          aria-label={`색상 ${color.label}`}
+          aria-pressed={selected === color.value}
+          onClick={() => onSelect(color.value)}
         />
       ))}
     </div>
@@ -37,7 +39,7 @@ function ColorSwatches({
 export default function CategoryManager({ selectedId, onSelectionCleared }: CategoryManagerProps) {
   const { categories, addCategory, updateCategory, removeCategory } = useCategories();
   const [name, setName] = useState('');
-  const [newColor, setNewColor] = useState<string>(CATEGORY_COLORS[0]);
+  const [newColor, setNewColor] = useState<string>(CATEGORY_COLORS[0].value);
   const [editingColorId, setEditingColorId] = useState<string | null>(null);
 
   const handleSubmit = (e: FormEvent) => {
@@ -45,7 +47,7 @@ export default function CategoryManager({ selectedId, onSelectionCleared }: Cate
     const created = addCategory(name, newColor);
     if (created) {
       setName('');
-      setNewColor(CATEGORY_COLORS[0]);
+      setNewColor(CATEGORY_COLORS[0].value);
     }
   };
 

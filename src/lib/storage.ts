@@ -50,19 +50,34 @@ export function isInitialized(): boolean {
   return localStorage.getItem(STORAGE_KEYS.schemaVersion) !== null;
 }
 
+/**
+ * localStorage 쓰기 래퍼. 용량 초과(QuotaExceededError)나 스토리지 비활성화
+ * (프라이빗 모드 등) 시 예외를 삼키고 false를 반환한다.
+ */
+function writeKey(key: string, value: string): boolean {
+  try {
+    localStorage.setItem(key, value);
+    return true;
+  } catch (error) {
+    console.error(`localStorage 저장 실패 (${key}):`, error);
+    return false;
+  }
+}
+
 export function loadMemos(): Memo[] {
   return readArray(STORAGE_KEYS.memos, isMemo);
 }
 
-export function saveMemos(memos: Memo[]): void {
-  localStorage.setItem(STORAGE_KEYS.memos, JSON.stringify(memos));
-  localStorage.setItem(STORAGE_KEYS.schemaVersion, String(SCHEMA_VERSION));
+export function saveMemos(memos: Memo[]): boolean {
+  const ok = writeKey(STORAGE_KEYS.memos, JSON.stringify(memos));
+  if (ok) writeKey(STORAGE_KEYS.schemaVersion, String(SCHEMA_VERSION));
+  return ok;
 }
 
 export function loadCategories(): Category[] {
   return readArray(STORAGE_KEYS.categories, isCategory);
 }
 
-export function saveCategories(categories: Category[]): void {
-  localStorage.setItem(STORAGE_KEYS.categories, JSON.stringify(categories));
+export function saveCategories(categories: Category[]): boolean {
+  return writeKey(STORAGE_KEYS.categories, JSON.stringify(categories));
 }
